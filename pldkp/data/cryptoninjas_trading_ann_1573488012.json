@@ -1,0 +1,897 @@
+[
+  {
+    "id": 7439,
+    "date": "2025-11-13T09:14:18+00:00",
+    "text": "LDO + 20.6% profit",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7438,
+    "date": "2025-11-13T09:11:29+00:00",
+    "text": "🔴 SHORT - $IDOL\n\n- Entry: 0.03618\n- Entry limit: 0.03682\n- SL: 0.03719\n\n🎯 TP1: 0.03501\n🎯 TP2: 0.03213\n\n⚠️ Disclaimer\nThis is not financial advice. Trade at your own risk.",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {
+      "type": "SHORT",
+      "symbol": "IDOL/USDT",
+      "entry": "0.03618\n-",
+      "stop": "0.03719"
+    }
+  },
+  {
+    "id": 7437,
+    "date": "2025-11-13T08:34:28+00:00",
+    "text": "🔴 SHORT - $LDO\n\n- Entry: 0.8415\n- Entry limit: 0.8603\n- SL: 0.8677\n\n🎯 TP1: 0.7964\n🎯 TP2: 0.7634\n\n⚠️ Disclaimer\nThis is not financial advice. Trade at your own risk.",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {
+      "type": "SHORT",
+      "symbol": "LDO/USDT",
+      "entry": "0.8415\n-",
+      "stop": "0.8677"
+    }
+  },
+  {
+    "id": 7436,
+    "date": "2025-11-13T07:55:04+00:00",
+    "text": "",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7435,
+    "date": "2025-11-13T02:45:08+00:00",
+    "text": "PARTI hit TP3",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7433,
+    "date": "2025-11-12T12:28:54+00:00",
+    "text": "POPCAT hit TP1 + 115.7% profit",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7432,
+    "date": "2025-11-12T08:38:53+00:00",
+    "text": "$OM -> $MANTRA\n\nNew chart - New pump wave?\n\nhttps://x.com/MANTRA_Chain/status/1988479251201335782",
+    "has_media": true,
+    "contains_link": true,
+    "normalized": {
+      "symbol": "OM/USDT"
+    }
+  },
+  {
+    "id": 7431,
+    "date": "2025-11-12T08:20:27+00:00",
+    "text": "🎯 Spot $GIGGLE\n\nAccumulation zone: 170 - 109\nTarget: 400-500$\nSL: 89",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {
+      "symbol": "GIGGLE/USDT",
+      "targets": "400-500",
+      "stop": "89"
+    }
+  },
+  {
+    "id": 7430,
+    "date": "2025-11-12T04:46:28+00:00",
+    "text": "Another ban wave of people joining via referral wave and trading at 0 & low volume\n\nRemember, if you join via referral options, you need to:\n\n1. Manage enough required volume to maintain your access\n2. Be actively trading in the first 10 days \n\nIf you just wait until the last days to trade enough volume to take advantage of the duration, you will be removed as well",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7429,
+    "date": "2025-11-12T03:34:38+00:00",
+    "text": "DOGE hit TP1 + 32.7% profit",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7427,
+    "date": "2025-11-11T15:32:20+00:00",
+    "text": "AIA entry 3.73 + 439.8% profit",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7426,
+    "date": "2025-11-11T10:37:38+00:00",
+    "text": "TAKE hit TP2 + 477.5% profit",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7425,
+    "date": "2025-11-11T09:52:45+00:00",
+    "text": "DASH + 63.8% profit, everyone can move sl to entry then hold, team still hold as set up",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7424,
+    "date": "2025-11-11T09:38:47+00:00",
+    "text": "🔴 SHORT - $DASH\n\n- Entry: 69.99\n- Entry limit: 74.15\n- SL: 77.73\n\n🎯 TP1: 64.08\n🎯 TP2: 50.46\n🎯 TP3: 33.22\n\n⚠️ Disclaimer\nThis is not financial advice. Trade at your own risk.",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {
+      "type": "SHORT",
+      "symbol": "DASH/USDT",
+      "entry": "69.99\n-",
+      "stop": "77.73"
+    }
+  },
+  {
+    "id": 7423,
+    "date": "2025-11-11T08:02:01+00:00",
+    "text": "🔴 SHORT - $DOGE\n\n- Entry: 0.17670\n- Entry limit: 0.17930\n- SL: 0.18190\n\n🎯 TP1: 0.17144\n🎯 TP2: 0.16329\n\n⚠️ Disclaimer\nThis is not financial advice. Trade at your own risk.",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {
+      "type": "SHORT",
+      "symbol": "DOGE/USDT",
+      "entry": "0.17670\n-",
+      "stop": "0.18190"
+    }
+  },
+  {
+    "id": 7422,
+    "date": "2025-11-11T07:56:22+00:00",
+    "text": "market is quite volatile when dump strong again, DUSK hit sl, waiting to cover it",
+    "has_media": false,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7421,
+    "date": "2025-11-11T04:58:06+00:00",
+    "text": "edit SL DUSK to 0.0623",
+    "has_media": false,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7420,
+    "date": "2025-11-11T04:28:08+00:00",
+    "text": "🟢 LONG - $DUSK\n- Entry: 0.0678\n- Entry limit: 0.0660\n- Sl: 0.0643\n🎯 TP1: 0.0905\n🎯 TP2: 0.1094\n\nReason behind this call:\nDUSK is running in an ascending triangle pattern, the price is still creating a solid base and waiting for a pump break.\n\n⚠️ Disclaimer\nThis is not financial advice. Trade at your own risk. Our team will continue to provide timely updates on trade actions and performance in real-time.",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {
+      "type": "LONG",
+      "symbol": "DUSK/USDT",
+      "entry": "0.0678\n-"
+    }
+  },
+  {
+    "id": 7419,
+    "date": "2025-11-11T03:59:27+00:00",
+    "text": "PUMP hit TP2 + 303.5% profit",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7418,
+    "date": "2025-11-11T03:55:24+00:00",
+    "text": "STBL hit TP4 + 544% profit, team still hold it as set up",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7417,
+    "date": "2025-11-10T18:17:28+00:00",
+    "text": "AIA + 323% profit, team still hold wait TP3",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7416,
+    "date": "2025-11-10T15:05:39+00:00",
+    "text": "AIA hit full TP then continue to dump +236.1% profit, continue to hold and set TP3 at 1.65660",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7415,
+    "date": "2025-11-10T13:56:04+00:00",
+    "text": "W hit TP1 + 122.8% profit",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7414,
+    "date": "2025-11-10T11:04:40+00:00",
+    "text": "Spot $SAHARA\n\nLong-term holding\n\nPotential x2-x3",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {
+      "type": "LONG",
+      "symbol": "SAHARA/USDT"
+    }
+  },
+  {
+    "id": 7413,
+    "date": "2025-11-10T05:34:13+00:00",
+    "text": "FYI: The current pricing is only available until the end of November\n\nThe promotion to extend for 50% pricing won’t last long until the next poll vote to decide the December pricing.\n\nMake sure you join on time to grab the promo 😎",
+    "has_media": false,
+    "contains_link": false,
+    "normalized": {
+      "type": "LONG"
+    }
+  },
+  {
+    "id": 7412,
+    "date": "2025-11-10T05:09:59+00:00",
+    "text": "Spot $GRIFFAIN\n\nPotential buying zone: 0.15 - 0.18\n\nA potential x2-x3 for long-term hold",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {
+      "type": "LONG",
+      "symbol": "GRIFFAIN/USDT"
+    }
+  },
+  {
+    "id": 7411,
+    "date": "2025-11-10T05:05:04+00:00",
+    "text": "4USDT hit TP1+ 290.7% profit",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7410,
+    "date": "2025-11-10T03:11:37+00:00",
+    "text": "~3x people have been removed \n\nMake sure you know when your membership ends to extend on time\n\nAnd as a private member, you only need to pay 50% of the current pricing to extend your membership\n\nIf you are removed then want to rejoin, it will be 100% pricing to re-join.",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7409,
+    "date": "2025-11-09T21:21:01+00:00",
+    "text": "After hit TP1, EDEN continue to pump + 240.3% profit, keep hold to TP2",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7408,
+    "date": "2025-11-09T19:50:57+00:00",
+    "text": "That's the end of the story \n\nThe guy expressed his feelings about his loss, and people just said the truth - the hard lesson he needs to learn\n\nNewbies in trading just want instant profit, never want to learn about risk management - which is the top priority of the skill list you need to learn to start trading in every financial market.\n\nPeople backfires the guy for a reason - We are the top trading community for a reason.\n\nWelcome to CryptoNinjas Trading Community - The most transparent community you can ever find in this marketplace 👀",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7407,
+    "date": "2025-11-09T19:38:44+00:00",
+    "text": "😂😂😂",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7406,
+    "date": "2025-11-09T19:06:42+00:00",
+    "text": "At the last day of the membership, a member wants to confess his loss during the time in the private group\n\nInstead of removing him immediately, I decided to let him stay to do the confession and share his journey in the community\n\nMost of other communities will remove him immediately, but we choose not to do that. Not only I know he has a problem in controlling the capital risk, but also i want to train people based on his case study. Can say quick that we share daily report with high win-rate, so this is definitely the problem of not controlling the risk well (win small and lose big...etc).\n\nWe want you to see both black and white faces of us, not just sharing the wins and hide the loss ➡️ We are unique for this reason. \n\nYou will know which community you should join for long-term 😙",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {
+      "type": "LONG"
+    }
+  },
+  {
+    "id": 7405,
+    "date": "2025-11-09T18:49:45+00:00",
+    "text": "Daily Private Trading Profit Report - November 7th\n\nIf you have any claims about this report, please describe them in the discussion topic, we will take a look at them ⤵️",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7404,
+    "date": "2025-11-09T18:28:15+00:00",
+    "text": "Long-term TP of $ZEC if you want to hold tight 👀",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {
+      "type": "LONG",
+      "symbol": "ZEC/USDT"
+    }
+  },
+  {
+    "id": 7403,
+    "date": "2025-11-09T18:21:02+00:00",
+    "text": "🟢🟢🟢 LONG $ZEC\n\nEntry: 653\n❌SL: 469",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {
+      "type": "LONG",
+      "symbol": "ZEC/USDT",
+      "entry": "653",
+      "stop": "469"
+    }
+  },
+  {
+    "id": 7402,
+    "date": "2025-11-09T17:03:53+00:00",
+    "text": "TOWN hit full TP + 482% profit then start dump",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7401,
+    "date": "2025-11-09T16:27:17+00:00",
+    "text": "",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7400,
+    "date": "2025-11-09T16:25:09+00:00",
+    "text": "GOAT hit TP1 + 334.9% profit",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7399,
+    "date": "2025-11-09T14:32:18+00:00",
+    "text": "MAV hit TP1 + 141% profit",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7398,
+    "date": "2025-11-09T13:44:34+00:00",
+    "text": "DCR hit TP2 + 447% profit",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7397,
+    "date": "2025-11-08T12:47:21+00:00",
+    "text": "You will join not only for signals, but also learn to become a real trader in our private group\n\n✨ SEND A DM TO @enywithoutd & JOIN OUR PRIVATE TODAY - 2 OPTIONS ⤵️\n\n1️⃣ PAID: First month 99$, then 49$/month for extension ➡️ No capital & volume requirement\n2️⃣ FREE: If you have 500$ to start, contact @enywithoutd ➡️ 10% trading fee discount",
+    "has_media": true,
+    "contains_link": true,
+    "normalized": {}
+  },
+  {
+    "id": 7396,
+    "date": "2025-11-08T05:28:40+00:00",
+    "text": "YB hit TP2 + 171.8% profit",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7395,
+    "date": "2025-11-08T04:33:04+00:00",
+    "text": "AVNT hit TP2 + 231.5% profit",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7393,
+    "date": "2025-11-07T21:35:39+00:00",
+    "text": "",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7392,
+    "date": "2025-11-07T21:35:39+00:00",
+    "text": "",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7391,
+    "date": "2025-11-07T21:35:39+00:00",
+    "text": "",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7390,
+    "date": "2025-11-07T21:35:39+00:00",
+    "text": "Damn those TPs, crazy results for our private members today\n\nCongrats to you all 👏👏👏",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7389,
+    "date": "2025-11-07T19:16:40+00:00",
+    "text": "Damn our private members are printing 🔥\n\nLast chance to join us and ride the bullrun together 🚀🚀🚀\n\n✨ SEND A DM TO @enywithoutd & JOIN OUR PRIVATE TODAY - 2 OPTIONS ⤵️\n\n1️⃣ PAID: First month 99$, then 49$/month for extension ➡️ No capital & volume requirement\n2️⃣ FREE: If you have 500$ to start, contact @enywithoutd ➡️ 10% trading fee discount",
+    "has_media": true,
+    "contains_link": true,
+    "normalized": {}
+  },
+  {
+    "id": 7388,
+    "date": "2025-11-07T18:30:15+00:00",
+    "text": "STBl hit TP3 + 172.2% profit",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7387,
+    "date": "2025-11-07T17:55:13+00:00",
+    "text": "Altszn 🚀\n\nWe are so back 😂😂",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7386,
+    "date": "2025-11-07T17:53:26+00:00",
+    "text": "H hit Tp3 + 491.8% profit",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7385,
+    "date": "2025-11-07T17:25:20+00:00",
+    "text": "STBL hit TP2 + 142.3% profit",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7384,
+    "date": "2025-11-07T17:23:49+00:00",
+    "text": "FET hit TP2 + 217.1% profit then pump strong, team still hold order FET",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7383,
+    "date": "2025-11-07T17:20:17+00:00",
+    "text": "H hit TP1 + 299.2% profit",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7382,
+    "date": "2025-11-07T11:54:14+00:00",
+    "text": "FET + 173.1% profit",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7381,
+    "date": "2025-11-07T07:35:43+00:00",
+    "text": "Keep looking outside and watch our private members printing 😂\n\nOr, you could eat this good like my friend in the private here 🚀",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7380,
+    "date": "2025-11-07T06:40:24+00:00",
+    "text": "MYX hit TP3 + 477.1% profit",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7379,
+    "date": "2025-11-07T06:23:02+00:00",
+    "text": "$ICP +20% 🚀🚀🚀\n\nAre my trades worth following?\n\nYou tell me 😎\n\n✨ SEND A DM TO @enywithoutd & JOIN OUR PRIVATE TODAY - 2 OPTIONS ⤵️\n\n1️⃣ PAID: First month 99$, then 49$/month for extension ➡️ No capital & volume requirement\n2️⃣ FREE: If you have 500$ to start, contact @enywithoutd ➡️ 10% trading fee discount",
+    "has_media": true,
+    "contains_link": true,
+    "normalized": {
+      "symbol": "ICP/USDT"
+    }
+  },
+  {
+    "id": 7378,
+    "date": "2025-11-07T04:58:52+00:00",
+    "text": "If you hold it on Bitget, it already crashed the TP at 17. Considering full TP on $AIA\n\nStill wanna watch from the public community and don't want to join our private now?",
+    "has_media": false,
+    "contains_link": false,
+    "normalized": {
+      "symbol": "AIA/USDT"
+    }
+  },
+  {
+    "id": 7377,
+    "date": "2025-11-07T04:53:44+00:00",
+    "text": "99% TP $AIA - x4 within 24 hours 🚀🚀🚀\n\nCongrats everyone, we caught a runner this time\n\nTell me, how many communities can be able to catch this one with this TP 😂",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {
+      "symbol": "AIA/USDT"
+    }
+  },
+  {
+    "id": 7376,
+    "date": "2025-11-07T04:16:36+00:00",
+    "text": "Glad our public community is enjoying the trades we call 🚀\n\nKeep going strong my frens 😎😎",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7375,
+    "date": "2025-11-07T03:40:02+00:00",
+    "text": "HANA hit TP2 + 398.2% profit",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7374,
+    "date": "2025-11-07T03:10:44+00:00",
+    "text": "MYX hit TP2 + 296.8% profit",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7373,
+    "date": "2025-11-07T02:32:58+00:00",
+    "text": "🟢🟢🟢 LONG $ICP  \n\nEntry: Now\n\n❌ SL: 4.7",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {
+      "type": "LONG",
+      "symbol": "ICP/USDT",
+      "entry": "",
+      "stop": "4.7"
+    }
+  },
+  {
+    "id": 7372,
+    "date": "2025-11-06T15:41:24+00:00",
+    "text": "God damnc $COAI 2.0 for real 🤑🤑",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {
+      "symbol": "COAI/USDT"
+    }
+  },
+  {
+    "id": 7371,
+    "date": "2025-11-06T15:21:52+00:00",
+    "text": "",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7370,
+    "date": "2025-11-06T15:21:52+00:00",
+    "text": "Hater & True Member of CryptoNinjas Trading\n\nCan you spot who is who 🤪",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7369,
+    "date": "2025-11-06T15:11:39+00:00",
+    "text": "Someone just sent me a DM and said my signals are not worthy to follow\n\nI just drop this pic, enjoy the hate 😋😋😋",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7368,
+    "date": "2025-11-06T14:59:28+00:00",
+    "text": "Another day with full load of TPs again 🚀🚀🚀\n\nSo you still observing this channel and watch other people grab the profit? Damn man 😂\n\n✨ SEND A DM TO @enywithoutd & JOIN OUR PRIVATE TODAY - 2 OPTIONS ⤵️\n\n1️⃣ PAID: First month 99$, then 49$/month for extension ➡️ No capital & volume requirement\n2️⃣ FREE: If you have 500$ to start, contact @enywithoutd ➡️ 10% trading fee discount",
+    "has_media": false,
+    "contains_link": true,
+    "normalized": {}
+  },
+  {
+    "id": 7367,
+    "date": "2025-11-06T14:57:55+00:00",
+    "text": "HANA + 195.4% profit",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7366,
+    "date": "2025-11-06T14:09:38+00:00",
+    "text": "🤪🤪",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7365,
+    "date": "2025-11-06T14:04:42+00:00",
+    "text": "🟢🟢🟢 LONG $AIA\n\nEntry: Now\n\n🎯 TP: 15\n❌ SL: 2.2",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {
+      "type": "LONG",
+      "symbol": "AIA/USDT",
+      "entry": "",
+      "stop": "2.2"
+    }
+  },
+  {
+    "id": 7364,
+    "date": "2025-11-06T13:16:39+00:00",
+    "text": "DUSK hit TP1 + 100% profit",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7363,
+    "date": "2025-11-06T11:41:41+00:00",
+    "text": "AIA hit Full TP + 715.9% profit",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7362,
+    "date": "2025-11-06T09:52:12+00:00",
+    "text": "AIA + 310% profit, close 20% vol more then hold to TP2",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7361,
+    "date": "2025-11-06T08:09:59+00:00",
+    "text": "AIA hit TP1 + 144.1% profit",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7360,
+    "date": "2025-11-06T08:07:35+00:00",
+    "text": "Our community members keep printing today with $AIA 🚀🚀🚀\n\nIt feels so good when you can see our members start to make their own decisions by following our signals & analytics, whether we call it or not.\n\nWell done my family 👏\n\n✨ SEND A DM TO @enywithoutd & JOIN OUR PRIVATE TODAY - 2 OPTIONS ⤵️\n\n1️⃣ PAID: First month 99$, then 49$/month for extension ➡️ No capital & volume requirement\n2️⃣ FREE: If you have 500$ to start, contact @enywithoutd ➡️ 10% trading fee discount",
+    "has_media": true,
+    "contains_link": true,
+    "normalized": {
+      "symbol": "AIA/USDT"
+    }
+  },
+  {
+    "id": 7359,
+    "date": "2025-11-06T02:41:41+00:00",
+    "text": "🟢🟢🟢 LONG $TRUMP\n\nEntry: Now\n\n🎯 TP: 12.728\n❌ SL: 6.546",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {
+      "type": "LONG",
+      "symbol": "TRUMP/USDT",
+      "entry": "",
+      "stop": "6.546"
+    }
+  },
+  {
+    "id": 7358,
+    "date": "2025-11-05T20:05:00+00:00",
+    "text": "AI16Z hit TP1 + 161.0% profit",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7357,
+    "date": "2025-11-05T18:38:05+00:00",
+    "text": "We are entering $104,000 zone and our private members are front-running as well\n\nIt's never too late to find yourself a community that can front-run the market like we do, while the majority was calling for downtrend\n\n✨ SEND A DM TO @enywithoutd & JOIN OUR PRIVATE TODAY - 2 OPTIONS ⤵️\n\n1️⃣ PAID: First month 99$, then 49$/month for extension ➡️ No capital & volume requirement\n2️⃣ FREE: If you have 500$ to start, contact @enywithoutd ➡️ 10% trading fee discount",
+    "has_media": true,
+    "contains_link": true,
+    "normalized": {}
+  },
+  {
+    "id": 7356,
+    "date": "2025-11-05T17:37:26+00:00",
+    "text": "$GIGGLE FULL TP 🚀🚀🚀\n\nDamn my TP is even broken 😂😂\n\nSending $GIGGLE to 500-1000 soon 👀",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {
+      "symbol": "GIGGLE/USDT"
+    }
+  },
+  {
+    "id": 7355,
+    "date": "2025-11-05T16:59:24+00:00",
+    "text": "Our private community front-ran the market from 101,000$ zone\n\nNot only premium signals, you also get premium market analytics that you can not find in the public channel\n\nNext stop: $104,000 zone break out",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7354,
+    "date": "2025-11-05T16:54:03+00:00",
+    "text": "👀",
+    "has_media": false,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7353,
+    "date": "2025-11-05T16:26:57+00:00",
+    "text": "PUMP hit TP1 + 85.7% profit",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7352,
+    "date": "2025-11-05T16:26:47+00:00",
+    "text": "Here is another one from our lovely private community 😂",
+    "has_media": false,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7351,
+    "date": "2025-11-05T16:17:43+00:00",
+    "text": "I'm sorry but how many TPs did both public & private win today?\n\n😂😂",
+    "has_media": false,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7350,
+    "date": "2025-11-05T16:17:18+00:00",
+    "text": "TST hit TP1 + 103.7% profit",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7349,
+    "date": "2025-11-05T15:05:38+00:00",
+    "text": "$DCR hit TP1 + 257.8% profit 🚀🚀🚀\n\nOur private members are now tired of getting money from our TP points 😂\n\n✨ SEND A DM TO @enywithoutd & JOIN OUR PRIVATE TODAY - 2 OPTIONS ⤵️\n\n1️⃣ PAID: First month 99$, then 49$/month for extension ➡️ No capital & volume requirement\n2️⃣ FREE: If you have 500$ to start, contact @enywithoutd ➡️ 10% trading fee discount",
+    "has_media": true,
+    "contains_link": true,
+    "normalized": {
+      "symbol": "DCR/USDT"
+    }
+  },
+  {
+    "id": 7348,
+    "date": "2025-11-05T14:26:45+00:00",
+    "text": "$GIGGLE +40% 🚀🚀🚀\n\nFind me a B.E.T.T.E.R Community\n\nI’ll wait 😋",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {
+      "symbol": "GIGGLE/USDT"
+    }
+  },
+  {
+    "id": 7347,
+    "date": "2025-11-05T13:50:32+00:00",
+    "text": "What did we say 😎😎😎\n\nBears will be rekt 😎",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7346,
+    "date": "2025-11-05T11:06:25+00:00",
+    "text": "Daily Private Trading Profit Report - November 4th\n\nIf you have any claims about this report, please describe them in the discussion topic, we will take a look at them ⤵️",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7344,
+    "date": "2025-11-05T07:30:09+00:00",
+    "text": "$GIGGLE +15% instantly 🎆🎆🎆\n\nDamn, find me a better community with instant profit like this. We are unique for a reason 😍\n\n✨ SEND A DM TO @enywithoutd & JOIN OUR PRIVATE TODAY - 2 OPTIONS ⤵️\n\n1️⃣ PAID: First month 99$, then 49$/month for extension ➡️ No capital & volume requirement\n2️⃣ FREE: If you have 500$ to start, contact @enywithoutd ➡️ 10% trading fee discount",
+    "has_media": true,
+    "contains_link": true,
+    "normalized": {
+      "symbol": "GIGGLE/USDT"
+    }
+  },
+  {
+    "id": 7343,
+    "date": "2025-11-05T06:56:17+00:00",
+    "text": "$GIGGLE LONG 🟢🟢🟢\n\nLet's not miss this time my bois \n\n🎯 Entry: NOW\n\n❌ SL: 86",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {
+      "type": "LONG",
+      "symbol": "GIGGLE/USDT",
+      "entry": "",
+      "stop": "86"
+    }
+  },
+  {
+    "id": 7342,
+    "date": "2025-11-05T06:35:48+00:00",
+    "text": "",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7341,
+    "date": "2025-11-05T06:35:48+00:00",
+    "text": "Damn this $GIGGLE is actually recovering hard after the news yesterday\n\nMissed the long position, but the spot is always worth buying more 😎",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {
+      "type": "LONG",
+      "symbol": "GIGGLE/USDT"
+    }
+  },
+  {
+    "id": 7340,
+    "date": "2025-11-05T05:22:21+00:00",
+    "text": "ASTER + 171.5% profit",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7339,
+    "date": "2025-11-05T04:41:45+00:00",
+    "text": "$BTC Full TP 🔥\n\nSadly, this signal hits full TP yesterday, even though I don't want this to happen 😢",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {
+      "symbol": "BTC/USDT"
+    }
+  },
+  {
+    "id": 7338,
+    "date": "2025-11-05T03:42:39+00:00",
+    "text": "$ICP +50%🚀🚀🚀\n\nDamn, $ICP went huge last night, what a ticker with the performance, luckily we caught it successfully 😎\n\n✨ SEND A DM TO @enywithoutd & JOIN OUR PRIVATE TODAY - 2 OPTIONS ⤵️\n\n1️⃣ PAID: First month 99$, then 49$/month for extension ➡️ No capital & volume requirement\n2️⃣ FREE: If you have 500$ to start, contact @enywithoutd ➡️ 10% trading fee discount",
+    "has_media": true,
+    "contains_link": true,
+    "normalized": {
+      "symbol": "ICP/USDT"
+    }
+  },
+  {
+    "id": 7337,
+    "date": "2025-11-05T03:19:34+00:00",
+    "text": "MYX hit TP1 + 223% profit",
+    "has_media": true,
+    "contains_link": false,
+    "normalized": {}
+  },
+  {
+    "id": 7336,
+    "date": "2025-11-05T02:55:25+00:00",
+    "text": "$ZEREBRO FULL TP 🎆🎆\n\nFind a better community that is still able to make money during these terrible market conditions, I will wait. Try me 😎\n\nThe gate to join our private to get daily positions like this is always open 💸💸💸\n\n✨ SEND A DM TO @enywithoutd & JOIN OUR PRIVATE TODAY - 2 OPTIONS ⤵️\n\n1️⃣ PAID: First month 99$, then 49$/month for extension ➡️ No capital & volume requirement\n2️⃣ FREE: If you have 500$ to start, contact @enywithoutd ➡️ 10% trading fee discount",
+    "has_media": true,
+    "contains_link": true,
+    "normalized": {
+      "symbol": "ZEREBRO/USDT"
+    }
+  }
+]

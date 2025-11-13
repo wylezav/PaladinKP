@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Telegram Парсер</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    :root{--bg:#0b1220;--card:#0f1724;--text:#eef6fb;--muted:rgba(238,246,251,0.7);--btn:#ff6b35}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:"Type Light Sans", Segoe UI, Roboto, Arial, sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}
+    .card{width:min(920px,96vw);background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:20px;border-radius:12px}
+    .header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    h1{margin:0 0 8px;font-size:20px}
+    .session-badge{font-size:13px;padding:6px 10px;border-radius:999px;color:#07111a;font-weight:700}
+    .session-badge.ok{background:linear-gradient(90deg,#22c55e,#16a34a); color:white}
+    .session-badge.no{background:linear-gradient(90deg,#ef4444,#dc2626); color:white}
+    .tabs{display:flex;gap:8px;margin-bottom:12px}
+    .tab{padding:8px 12px;border-radius:8px;cursor:pointer;background:rgba(255,255,255,0.02)}
+    .tab.active{background:linear-gradient(90deg,var(--btn),#ff8b5a);color:#fff}
+    .tab.disabled{opacity:0.5;cursor:not-allowed;pointer-events:none}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    label{font-size:13px;color:var(--muted);display:block;margin-bottom:6px}
+    input, textarea, select{width:100%;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--text)}
+    textarea{min-height:80px}
+    .full{grid-column:1 / -1}
+    .actions{display:flex;gap:10px;align-items:center}
+    button{background:linear-gradient(90deg,var(--btn),#ff8b5a);border:none;color:white;padding:10px 16px;border-radius:10px;cursor:pointer}
+    .info{margin-top:12px;background:rgba(255,255,255,0.02);padding:12px;border-radius:8px;color:var(--muted);white-space:pre-wrap}
+    footer{margin-top:12px;color:rgba(238,246,251,0.5);font-size:13px}
+    .hint-lock{font-size:13px;color:#ffddd0;margin-top:8px}
+    /* выпадающие опции — сделать фон светлым и текст чёрным для читаемости */
+    select { background: rgba(255,255,255,0.02); color: var(--text); }
+    option { background: #ffffff; color: #000000; }
+    @media (max-width:700px){.grid{grid-template-columns:1fr}}
+    .channel-item{display:flex;align-items:center;justify-content:space-between;padding:10px 8px;border:1px solid rgba(255,255,255,0.06);border-radius:12px;margin-bottom:8px;background:rgba(255,255,255,0.02)}
+    .channel-left{display:flex;align-items:center;gap:10px}
+    .channel-title{font-weight:600}
+    .username-badge{font-size:12px;color:#ffffff;background:linear-gradient(90deg,#2563eb,#7c3aed);padding:2px 8px;border-radius:999px}
+    #channelSearch{padding:10px;border-radius:10px}
+    #findChannelsBtn{padding:10px 12px;border-radius:10px}
+    .selected-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;max-height:260px;overflow:auto}
+    .selected-card{border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:10px;background:rgba(255,255,255,0.02);display:flex;flex-direction:column;gap:8px;transition:transform .15s ease,border-color .15s ease}
+    .selected-card:hover{transform:translateY(-2px);border-color:rgba(255,255,255,0.16)}
+    .selected-top{display:flex;align-items:center;justify-content:space-between}
+    .selected-left{display:flex;align-items:center;gap:10px}
+    .avatar{width:32px;height:32px;border-radius:50%;background:#1f2937;color:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .remove-btn{background:#ef4444;border:none;color:white;padding:6px 10px;border-radius:8px}
+    .action-btn{background:#2563eb;border:none;color:white;padding:6px 10px;border-radius:8px}
+    .channel-item{border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:10px;background:rgba(255,255,255,0.02);display:flex;align-items:center;justify-content:space-between;transition:transform .15s ease,border-color .15s ease,background .15s ease}
+    .channel-item.selected{border-color:rgba(34,197,94,0.4);background:rgba(34,197,94,0.08)}
+    .filter-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .filter-row label{margin:0;color:#cbd5e1}
+    .filter-row input[type="text"]{flex:1;min-width:140px}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <div>
+        <h1>Telegram парсер</h1>
+        <div class="info" id="status">{{ message or "Сначала выполните регистрацию/вход. После успешной авторизации появятся настройки парсера." }}</div>
+      </div>
+
+      <!-- Session indicator -->
+      <div aria-live="polite" style="text-align:right">
+        {% if authorized %}
+          <div class="session-badge ok">Сессия: авторизована</div>
+        {% elif session_exists %}
+          <div class="session-badge" style="background:linear-gradient(90deg,#f59e0b,#d97706);color:white">Сессия: есть (не авторизована)</div>
+          <form method="post" action="/session/delete" style="margin-top:8px">
+            <button type="submit" style="background:#444;padding:6px 10px;border-radius:8px">Удалить session-файл</button>
+          </form>
+        {% else %}
+          <div class="session-badge no">Сессия: нет</div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="tabs" id="tabs" style="margin-top:12px">
+      <div class="tab active" data-tab="register">Регистрация / Вход</div>
+      <div class="tab" data-tab="parser">Парсер</div>
+      <div class="tab" data-tab="settings">Настройки</div>
+      <div class="tab" data-tab="analytics">Аналитика</div>
+    </div>
+
+    <div id="lockedHint" class="hint-lock" style="display:none">
+      Сначала выполните вход — вкладки «Парсер» и «Настройки» будут доступны после авторизации.
+    </div>
+
+    <form method="post" action="/start" id="mainForm" class="grid" style="margin-top:6px">
+      <div>
+        <label>API ID</label>
+        <input name="api_id" type="number" value="{{ api_id or '' }}">
+      </div>
+      <div>
+        <label>API HASH</label>
+        <input name="api_hash" type="text" value="{{ api_hash or '' }}">
+      </div>
+
+      <!-- PARSER panel: только логи/ошибки и запуск -->
+      <div class="full tab-panel" data-panel="parser" style="display:none">
+        <label>Парсер</label>
+        <div class="info" style="margin-top:8px">{{ message or "" }}</div>
+        <div class="actions" style="margin-top:8px">
+          <button type="submit">Запустить парсер</button>
+          <div style="flex:1"></div>
+        </div>
+      </div>
+
+      <!-- REGISTRATION panel: шаги управляются серверной переменной step -->
+      <div class="full tab-panel" data-panel="register">
+        {% if step == 'start' %}
+          <label>Phone для входа/регистрации (с +)</label>
+          <input name="phone" type="text" value="{{ phone or '' }}">
+          <div class="actions" style="margin-top:8px">
+            <button type="submit">Отправить код</button>
+            <div style="flex:1"></div>
+          </div>
+        {% elif step == 'enter_code' %}
+          <label>Phone</label>
+          <input name="phone" type="text" value="{{ phone or '' }}">
+          <label style="margin-top:8px">Код (введите полученный код)</label>
+          <input name="code" type="text" value="">
+          <div class="actions" style="margin-top:8px">
+            <button type="submit">Подтвердить код</button>
+            <div style="flex:1"></div>
+          </div>
+        {% elif step == 'enter_password' %}
+          <label>Phone</label>
+          <input name="phone" type="text" value="{{ phone or '' }}">
+          <label style="margin-top:8px">Двухэтапный пароль</label>
+          <input name="password" type="password" value="">
+          <div class="actions" style="margin-top:8px">
+            <button type="submit">Войти с паролем</button>
+            <div style="flex:1"></div>
+          </div>
+        {% elif step == 'done' %}
+          <label>Статус</label>
+          <input type="text" value="Авторизация успешна. Теперь доступны настройки парсера." readonly>
+        {% else %}
+          <label>Phone</label>
+          <input name="phone" type="text" value="{{ phone or '' }}">
+          <div class="actions" style="margin-top:8px">
+            <button type="submit">Далее</button>
+            <div style="flex:1"></div>
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- SETTINGS panel: все настройки парсера, поиск/выбор каналов и фильтры -->
+      <div class="full tab-panel" data-panel="settings" style="display:none">
+        <label>Настройки парсера</label>
+        <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">
+          <input id="channelSearch" type="text" placeholder="Поиск по названию или username">
+          <button type="button" id="findChannelsBtn" style="padding:8px 10px;border-radius:8px">Найти</button>
+        </div>
+        <div style="margin-top:12px">
+          <label>Каналы (выберите галочками)</label>
+          <div id="channelsList" style="max-height:240px;overflow:auto;background:transparent;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.03)"></div>
+        </div>
+        <div style="margin-top:12px">
+          <label>Выбранные каналы</label>
+          <div id="selectedList" class="selected-grid"></div>
+        </div>
+        <div style="margin-top:12px">
+          <label>Фильтры для выбранных каналов</label>
+          <div id="channelFilters" style="background:transparent;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.03)"></div>
+        </div>
+        <div style="margin-top:12px">
+          <label>Антиспам</label>
+          <div id="spamControls" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;background:transparent;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.03)"></div>
+        </div>
+        <div class="actions" style="margin-top:12px">
+          <button type="button" id="saveSettingsBtn">Сохранить настройки</button>
+          <div style="flex:1"></div>
+        </div>
+        <script>
+          const channelSearch = document.getElementById('channelSearch');
+          const findChannelsBtn = document.getElementById('findChannelsBtn');
+          const channelsList = document.getElementById('channelsList');
+          const selectedList = document.getElementById('selectedList');
+          const channelFilters = document.getElementById('channelFilters');
+          const saveSettingsBtn = document.getElementById('saveSettingsBtn');
+          const spamControls = document.getElementById('spamControls');
+
+          let settings = {};
+          const defaultFilters = { has_media: true, contains_link: false };
+          let saveTimer = null;
+          const channelsIndex = {};
+          async function saveNow(){
+            const res = await fetch('/api/save_settings', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(settings) });
+            try { await res.json(); } catch(e){}
+          }
+          function scheduleSave(){
+            if (saveTimer) clearTimeout(saveTimer);
+            saveTimer = setTimeout(saveNow, 600);
+          }
+
+          async function initSettings(){
+            const resp = await fetch('/api/load_settings');
+            const json = await resp.json();
+            settings = json.settings || {};
+            await loadChannels();
+            renderSpamControls();
+          }
+
+          async function loadChannels(){
+            const q = channelSearch.value.trim();
+            channelsList.innerHTML = 'Загрузка каналов...';
+            const url = '/api/channels' + (q ? ('?q=' + encodeURIComponent(q)) : '');
+            const res = await fetch(url);
+            if (!res.ok){ channelsList.innerHTML = 'Ошибка загрузки каналов'; return; }
+            const data = await res.json();
+            channelsList.innerHTML = '';
+            (data.channels || []).forEach(ch=>{
+              const id = ch.id;
+              channelsIndex[id] = ch;
+              const wrapper = document.createElement('div');
+              wrapper.className = 'channel-item';
+
+              const left = document.createElement('div');
+              left.className = 'channel-left';
+
+              const cb = document.createElement('input');
+              cb.type = 'checkbox';
+              cb.dataset.chanId = id;
+              cb.checked = (settings.selected_channels || []).includes(id);
+              cb.addEventListener('change', ()=>{ onChannelToggle(id, ch); wrapper.classList.toggle('selected', cb.checked); scheduleSave(); });
+
+              const label = document.createElement('div');
+              label.className = 'channel-title';
+              label.textContent = ch.title || ch.username || String(id);
+
+              const uname = document.createElement('span');
+              uname.className = 'username-badge';
+              uname.textContent = ch.username ? `@${ch.username}` : `#${id}`;
+
+              left.appendChild(cb);
+              left.appendChild(label);
+              left.appendChild(uname);
+
+              wrapper.appendChild(left);
+              wrapper.classList.toggle('selected', cb.checked);
+              channelsList.appendChild(wrapper);
+            });
+            renderSelected();
+          }
+
+          function onChannelToggle(id, ch){
+            settings.selected_channels = settings.selected_channels || [];
+            const i = settings.selected_channels.indexOf(id);
+            if (i === -1){
+              settings.selected_channels.push(id);
+              settings.channel_filters = settings.channel_filters || {};
+              if (!settings.channel_filters[id]) settings.channel_filters[id] = Object.assign({}, defaultFilters);
+            } else {
+              settings.selected_channels.splice(i,1);
+            }
+            renderSelected();
+          }
+
+          function initialLetter(str){
+            const s = (str || '').trim();
+            return (s[0] || '#').toUpperCase();
+          }
+
+          async function loadPhoto(id, img){
+            try{
+              const r = await fetch('/api/channel_photo?id=' + encodeURIComponent(id));
+              if(!r.ok) return;
+              const j = await r.json();
+              if(j && j.data_url){ img.src = j.data_url; }
+            }catch(e){}
+          }
+
+          function renderSelected(){
+            selectedList.innerHTML = '';
+            (settings.selected_channels || []).forEach(id=>{
+              const ch = channelsIndex[id] || { id, title: '', username: '' };
+              const card = document.createElement('div'); card.className = 'selected-card';
+              const top = document.createElement('div'); top.className = 'selected-top';
+              const left = document.createElement('div'); left.className = 'selected-left';
+              const avatar = document.createElement('div'); avatar.className = 'avatar';
+              const img = document.createElement('img'); img.style.width='100%'; img.style.height='100%'; img.style.objectFit='cover';
+              const letter = document.createElement('span'); letter.textContent = initialLetter(ch.title || ch.username || String(id));
+              avatar.appendChild(letter);
+              avatar.appendChild(img);
+              loadPhoto(id, img);
+              const title = document.createElement('div'); title.textContent = ch.title || ch.username || String(id);
+              left.appendChild(avatar);
+              left.appendChild(title);
+              const controls = document.createElement('div'); controls.style.display='flex'; controls.style.gap='8px';
+              const showBtn = document.createElement('button'); showBtn.className = 'action-btn'; showBtn.type='button'; showBtn.textContent='Фильтры';
+              showBtn.addEventListener('click', ()=>showFiltersForChannel(id, ch));
+              const rm = document.createElement('button'); rm.className = 'remove-btn'; rm.type='button'; rm.textContent='Удалить';
+              rm.addEventListener('click', ()=>{ onChannelToggle(id, ch); scheduleSave(); });
+              top.appendChild(left);
+              controls.appendChild(showBtn);
+              controls.appendChild(rm);
+              top.appendChild(controls);
+              const f = (settings.channel_filters && settings.channel_filters[id]) ? settings.channel_filters[id] : (settings.channel_filters[id] = Object.assign({}, defaultFilters));
+              const filters = document.createElement('div'); filters.className = 'filter-row';
+              const fm = document.createElement('label'); const cbm = document.createElement('input'); cbm.type='checkbox'; cbm.checked=!!f.has_media; cbm.addEventListener('change', ()=>{ f.has_media = cbm.checked; scheduleSave(); }); fm.appendChild(cbm); fm.appendChild(document.createTextNode(' С медиа'));
+              const fl = document.createElement('label'); const cbl = document.createElement('input'); cbl.type='checkbox'; cbl.checked=!!f.contains_link; cbl.addEventListener('change', ()=>{ f.contains_link = cbl.checked; scheduleSave(); }); fl.appendChild(cbl); fl.appendChild(document.createTextNode(' Со ссылкой'));
+              const ft = document.createElement('div'); const ti = document.createElement('input'); ti.type='text'; ti.placeholder='Текст содержит'; ti.value=f.text_contains||''; ti.addEventListener('input', ()=>{ f.text_contains = ti.value; scheduleSave(); }); ft.appendChild(ti);
+              filters.appendChild(fm);
+              filters.appendChild(fl);
+              filters.appendChild(ft);
+              card.appendChild(top);
+              card.appendChild(filters);
+              selectedList.appendChild(card);
+            });
+          }
+
+          function showFiltersForChannel(id, ch){
+            settings.channel_filters = settings.channel_filters || {};
+            if (!settings.channel_filters[id]) settings.channel_filters[id] = Object.assign({}, defaultFilters);
+            const f = settings.channel_filters[id];
+            channelFilters.innerHTML = '';
+            const title = document.createElement('div');
+            title.textContent = ch.title + (ch.username ? ` (${ch.username})` : '');
+            title.style.fontWeight = '700';
+            channelFilters.appendChild(title);
+
+            const fm = document.createElement('div');
+            fm.style.marginTop = '8px';
+            const cbm = document.createElement('input'); cbm.type='checkbox'; cbm.checked = !!f.has_media;
+            cbm.addEventListener('change', ()=>{ f.has_media = cbm.checked; scheduleSave(); });
+            fm.appendChild(cbm); fm.appendChild(document.createTextNode(' Только сообщения с медиа'));
+            channelFilters.appendChild(fm);
+
+            const fl = document.createElement('div');
+            fl.style.marginTop = '8px';
+            const cbl = document.createElement('input'); cbl.type='checkbox'; cbl.checked = !!f.contains_link;
+            cbl.addEventListener('change', ()=>{ f.contains_link = cbl.checked; scheduleSave(); });
+            fl.appendChild(cbl); fl.appendChild(document.createTextNode(' Со ссылкой'));
+            channelFilters.appendChild(fl);
+
+            const ft = document.createElement('div'); ft.style.marginTop='8px';
+            const lbl = document.createElement('label'); lbl.textContent = 'Текст содержит:';
+            const inp = document.createElement('input'); inp.type='text'; inp.value = f.text_contains || '';
+            inp.style.width='100%'; inp.addEventListener('input', ()=>{ f.text_contains = inp.value; scheduleSave(); });
+            ft.appendChild(lbl); ft.appendChild(inp);
+            channelFilters.appendChild(ft);
+
+            const params = f.strategy || (f.strategy = {});
+            function guessTickerFromChannel(ch){
+              const u = (ch.username||'').toUpperCase();
+              const t = (ch.title||'').toUpperCase();
+              const rx = /([A-Z]{2,10})\/(USDT|USD|BTC)/;
+              let m = rx.exec(t) || rx.exec(u);
+              if(m) return m[0];
+              const rx2 = /\b([A-Z]{2,10})USDT\b/;
+              let m2 = rx2.exec(t) || rx2.exec(u);
+              if(m2) return m2[1] + '/USDT';
+              const token = (u || t).split(/[^A-Z]/).filter(Boolean)[0];
+              return token ? (token + '/USDT') : '';
+            }
+            const compact = document.createElement('div');
+            compact.style.marginTop = '12px';
+            compact.style.display = 'grid';
+            compact.style.gridTemplateColumns = 'repeat(auto-fit,minmax(160px,1fr))';
+            compact.style.gap = '8px';
+            const h2 = document.createElement('label'); h2.textContent = 'Параметры стратегии (компактно)'; h2.style.gridColumn='1/-1';
+            compact.appendChild(h2);
+            const wrapTicker = document.createElement('div');
+            const lTicker = document.createElement('label'); lTicker.textContent = 'Тикер';
+            const inTicker = document.createElement('input'); inTicker.type='text'; inTicker.placeholder='Напр. ADA/USDT';
+            inTicker.value = params.ticker || guessTickerFromChannel(ch);
+            inTicker.addEventListener('input', ()=>{ params.ticker = inTicker.value.trim(); scheduleSave(); });
+            wrapTicker.appendChild(lTicker); wrapTicker.appendChild(inTicker);
+            const wrapDir = document.createElement('div');
+            const lDir = document.createElement('label'); lDir.textContent = 'Направление';
+            const selDir = document.createElement('select');
+            ['','LONG','SHORT'].forEach(v=>{ const o=document.createElement('option'); o.value=v; o.textContent=v||'—'; selDir.appendChild(o); });
+            selDir.value = params.direction || '';
+            selDir.addEventListener('change', ()=>{ params.direction = selDir.value||null; scheduleSave(); });
+            wrapDir.appendChild(lDir); wrapDir.appendChild(selDir);
+            const wrapEntry = document.createElement('div');
+            const lEntry = document.createElement('label'); lEntry.textContent = 'Вход';
+            const inEntry = document.createElement('input'); inEntry.type='text'; inEntry.placeholder='Цена входа'; inEntry.value = params.entry || '';
+            inEntry.addEventListener('input', ()=>{ params.entry = inEntry.value.trim(); scheduleSave(); });
+            wrapEntry.appendChild(lEntry); wrapEntry.appendChild(inEntry);
+            const wrapSL = document.createElement('div');
+            const lSL = document.createElement('label'); lSL.textContent = 'Stop Loss';
+            const inSL = document.createElement('input'); inSL.type='text'; inSL.placeholder='Стоп-лосс'; inSL.value = params.stop || '';
+            inSL.addEventListener('input', ()=>{ params.stop = inSL.value.trim(); scheduleSave(); });
+            wrapSL.appendChild(lSL); wrapSL.appendChild(inSL);
+            const wrapTP = document.createElement('div');
+            const lTP = document.createElement('label'); lTP.textContent = 'Take Profit';
+            const inTP = document.createElement('input'); inTP.type='text'; inTP.placeholder='Цели через запятую'; inTP.value = params.take_profit || '';
+            inTP.addEventListener('input', ()=>{ params.take_profit = inTP.value.trim(); scheduleSave(); });
+            wrapTP.appendChild(lTP); wrapTP.appendChild(inTP);
+            const wrapLev = document.createElement('div');
+            const lLev = document.createElement('label'); lLev.textContent = 'Плечо';
+            const inLev = document.createElement('input'); inLev.type='number'; inLev.min='1'; inLev.step='1'; inLev.placeholder='Напр. 5';
+            inLev.value = params.leverage || '';
+            inLev.addEventListener('input', ()=>{ params.leverage = inLev.value ? parseInt(inLev.value,10) : null; scheduleSave(); });
+            wrapLev.appendChild(lLev); wrapLev.appendChild(inLev);
+            compact.appendChild(wrapTicker);
+            compact.appendChild(wrapDir);
+            compact.appendChild(wrapEntry);
+            compact.appendChild(wrapSL);
+            compact.appendChild(wrapTP);
+            compact.appendChild(wrapLev);
+            channelFilters.appendChild(compact);
+
+            const pt = document.createElement('div');
+            pt.style.marginTop = '12px';
+            const h = document.createElement('label'); h.textContent = 'Шаблоны парсинга (регулярные выражения, по строкам)';
+            pt.appendChild(h);
+            const tpl = f.parsing_templates || {};
+            const fields = [
+              { key:'ticker', label:'Тикер' },
+              { key:'direction', label:'Направление' },
+              { key:'entry', label:'Вход' },
+              { key:'stop', label:'Стоп-лосс' },
+              { key:'take_profit', label:'Тейк-профит' },
+              { key:'multiplier', label:'Множитель' },
+            ];
+            fields.forEach(info=>{
+              const wrap = document.createElement('div'); wrap.style.marginTop='8px';
+              const l = document.createElement('label'); l.textContent = info.label;
+              const ta = document.createElement('textarea'); ta.rows=4; ta.style.width='100%'; ta.placeholder='одна строка = одно выражение';
+              const arr = Array.isArray(tpl[info.key]) ? tpl[info.key] : [];
+              ta.value = arr.join('\n');
+              ta.addEventListener('input', ()=>{
+                f.parsing_templates = f.parsing_templates || {};
+                f.parsing_templates[info.key] = ta.value.split('\n').map(s=>s.trim()).filter(Boolean);
+                scheduleSave();
+              });
+              wrap.appendChild(l); wrap.appendChild(ta);
+              pt.appendChild(wrap);
+            });
+            channelFilters.appendChild(pt);
+          }
+
+          function renderSpamControls(){
+            const sf = settings.spam_filters || {};
+            const enable = !!sf.enable_spam_filter;
+            const block = sf.block_spam !== false;
+            const highlight = sf.highlight_spam !== false;
+            const maxPerMin = Number(sf.max_msgs_per_minute || 20);
+            const banMinutes = Number(sf.ban_minutes || 60);
+            const keywords = Array.isArray(sf.spam_keywords) ? sf.spam_keywords.join('\n') : '';
+            const regexes = Array.isArray(sf.spam_regex) ? sf.spam_regex.join('\n') : '';
+            spamControls.innerHTML = `
+              <div>
+                <label>Включить антиспам</label>
+                <input id="sfEnable" type="checkbox" ${enable?'checked':''}>
+              </div>
+              <div>
+                <label>Блокировать спам</label>
+                <input id="sfBlock" type="checkbox" ${block?'checked':''}>
+              </div>
+              <div>
+                <label>Выделять спам визуально</label>
+                <input id="sfHighlight" type="checkbox" ${highlight?'checked':''}>
+              </div>
+              <div>
+                <label>Макс. сообщений в минуту</label>
+                <input id="sfMaxMin" type="number" min="1" value="${maxPerMin}">
+              </div>
+              <div>
+                <label>Минуты бана</label>
+                <input id="sfBanMin" type="number" min="1" value="${banMinutes}">
+              </div>
+              <div>
+                <label>Ключевые слова/фразы</label>
+                <textarea id="sfKeywords" rows="6" placeholder="одна строка = одно слово/фразу">${keywords}</textarea>
+              </div>
+              <div>
+                <label>Регулярные выражения</label>
+                <textarea id="sfRegex" rows="6" placeholder="одна строка = одно выражение">${regexes}</textarea>
+              </div>
+            `;
+            spamControls.querySelectorAll('input,textarea').forEach(el=>{
+              el.addEventListener('input', updateSpamSettings);
+              el.addEventListener('change', updateSpamSettings);
+            });
+          }
+
+          function updateSpamSettings(){
+            const sf = settings.spam_filters || {};
+            sf.enable_spam_filter = !!document.getElementById('sfEnable').checked;
+            sf.block_spam = !!document.getElementById('sfBlock').checked;
+            sf.highlight_spam = !!document.getElementById('sfHighlight').checked;
+            sf.max_msgs_per_minute = Number(document.getElementById('sfMaxMin').value || 20);
+            sf.ban_minutes = Number(document.getElementById('sfBanMin').value || 60);
+            const kw = (document.getElementById('sfKeywords').value || '').split('\n').map(s=>s.trim()).filter(Boolean);
+            const rx = (document.getElementById('sfRegex').value || '').split('\n').map(s=>s.trim()).filter(Boolean);
+            sf.spam_keywords = kw;
+            sf.spam_regex = rx;
+            settings.spam_filters = sf;
+            scheduleSave();
+          }
+
+          saveSettingsBtn.addEventListener('click', async ()=>{
+            const res = await fetch('/api/save_settings', {
+              method:'POST',
+              headers:{'Content-Type':'application/json'},
+              body: JSON.stringify(settings)
+            });
+            const j = await res.json();
+            alert(j.ok ? 'Настройки сохранены' : 'Ошибка сохранения');
+          });
+
+          document.addEventListener('DOMContentLoaded', initSettings);
+          findChannelsBtn.addEventListener('click', loadChannels);
+          channelSearch.addEventListener('keypress', (e)=>{ if(e.key==='Enter'){ loadChannels(); e.preventDefault(); }});
+        </script>
+      </div>
+
+      <!-- ANALYTICS panel: таблица, фильтры, статистика, экспорт -->
+      <div class="full tab-panel" data-panel="analytics" style="display:none">
+        <label>Аналитика сигналов</label>
+        <div class="grid">
+          <div>
+            <label>Поиск по тексту</label>
+            <input id="anQ" type="text" placeholder="Поиск…">
+          </div>
+          <div>
+            <label>Тип</label>
+            <select id="anType"><option value="">Все</option><option value="LONG">LONG</option><option value="SHORT">SHORT</option></select>
+          </div>
+          <div>
+            <label>Инструмент</label>
+            <input id="anSymbol" type="text" placeholder="ADA/USDT">
+          </div>
+          <div>
+            <label>Источник</label>
+            <input id="anSource" type="text" placeholder="Название канала">
+          </div>
+          <div>
+            <label>Дата от</label>
+            <input id="anFrom" type="datetime-local">
+          </div>
+          <div>
+            <label>Дата до</label>
+            <input id="anTo" type="datetime-local">
+          </div>
+          <div>
+            <label>Мин. вероятность</label>
+            <input id="anMinProb" type="number" min="0" max="100" value="0">
+          </div>
+          <div>
+            <label>Сортировать по</label>
+            <select id="anSort"><option value="date_desc">Дата ↓</option><option value="prob_desc">Вероятность ↓</option><option value="prob_asc">Вероятность ↑</option></select>
+          </div>
+        </div>
+        <div class="actions" style="margin-top:10px">
+          <button type="button" id="anRefresh">Обновить</button>
+          <button type="button" id="anExport">Экспорт CSV</button>
+          <div style="flex:1"></div>
+          <span id="anLast" class="info" style="background:transparent;padding:0"></span>
+        </div>
+        <div style="margin-top:10px">
+          <label>Сводная статистика</label>
+          <div id="anStats" class="info"></div>
+        </div>
+        <div style="margin-top:12px">
+          <div id="grid6Wrap" style="display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center">
+            <button id="gridPrev" type="button" style="padding:10px 12px;border-radius:8px;background:#1f2937;color:#fff;border:1px solid rgba(255,255,255,0.12)">Назад</button>
+            <div id="grid6" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;transition:transform 360ms ease;will-change:transform"></div>
+            <button id="gridNext" type="button" style="padding:10px 12px;border-radius:8px;background:#1f2937;color:#fff;border:1px solid rgba(255,255,255,0.12)">Вперёд</button>
+          </div>
+          <div class="actions" style="margin-top:6px;align-items:center;gap:8px">
+            <div id="gridPager" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+            <div style="flex:1"></div>
+            <label style="margin-right:8px">Страница:</label>
+            <input id="gridGoPage" type="number" min="1" value="1" style="width:80px">
+            <button id="gridGoBtn" type="button" style="padding:8px 10px;border-radius:8px;background:#1f2937;color:#fff;border:1px solid rgba(255,255,255,0.12)">Перейти</button>
+          </div>
+          <style>
+            @media (max-width: 680px){ #grid6{ grid-template-columns: repeat(2, minmax(0,1fr)); } }
+          </style>
+        </div>
+        <div style="margin-top:10px;display:none">
+          <label>Сигналы</label>
+          <div id="anCards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;max-height:420px;overflow:auto"></div>
+          <div class="actions" style="margin-top:8px">
+            <button type="button" id="anPrev">Назад</button>
+            <button type="button" id="anNext">Вперёд</button>
+            <div style="flex:1"></div>
+            <span id="anPageInfo" class="info" style="background:transparent;padding:0"></span>
+          </div>
+        </div>
+        <script>
+          let anPage = 1; const anSize = 25; let anTotal = 0; let gridItems = []; let gridPage = 0;
+          function readFilters(){
+            return {
+              q: document.getElementById('anQ').value.trim(),
+              type: document.getElementById('anType').value,
+              symbol: document.getElementById('anSymbol').value.trim(),
+              source: document.getElementById('anSource').value.trim(),
+              date_from: document.getElementById('anFrom').value,
+              date_to: document.getElementById('anTo').value,
+              min_prob: Number(document.getElementById('anMinProb').value||0),
+              sort: document.getElementById('anSort').value,
+            };
+          }
+          function probColor(p){
+            if(p>=70) return 'linear-gradient(90deg,#22c55e,#16a34a)';
+            if(p>=40) return 'linear-gradient(90deg,#f59e0b,#d97706)';
+            return 'linear-gradient(90deg,#ef4444,#dc2626)';
+          }
+          function renderCards(items){
+            const el = document.getElementById('anCards');
+            if(!items.length){ el.innerHTML = '<div class="info">Нет данных</div>'; return; }
+            const html = items.map(r=>{
+              const sym = r.symbol||''; const type = r.type||''; const src = r.source||''; const d = r.updated_at||r.date||'';
+              const entry = r.entry||''; const targets = r.targets||''; const stop = r.stop||'';
+              const prob = Math.round(r.probability||0);
+              const avg = (r.avg_roi!=null) ? (r.avg_roi.toFixed(2)+'%') : '-';
+              const hold = r.holding_days||'-';
+              const raw = (r.raw_text||'').replace(/</g,'&lt;');
+              const bar = `<div style="height:8px;border-radius:999px;background:rgba(255,255,255,0.08);overflow:hidden"><div style="width:${prob}%;height:100%;background:${probColor(prob)}"></div></div>`;
+              const spamBorder = r.spam_flag ? '2px solid #ef4444' : '1px solid rgba(255,255,255,0.08)';
+              const spamNote = r.spam_flag ? `<div class=\"info\" style=\"margin-top:6px;background:rgba(239,68,68,0.2);border:1px solid #ef4444\">СПАМ: ${r.spam_reason||''}</div>` : '';
+              return `<div style="border:${spamBorder};border-radius:14px;padding:16px;background:rgba(255,255,255,0.02);display:flex;flex-direction:column;gap:10px">
+                <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:700;font-size:16px">${sym || 'UNKNOWN'}</div><div style="font-size:14px">${type}</div></div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                  <div><div class="info">Вход</div><div style="font-weight:600">${entry}</div></div>
+                  <div><div class="info">Стоп-лосс</div><div style="font-weight:600">${stop}</div></div>
+                  <div style="grid-column:1/-1"><div class="info">Тейк-профит</div><div style="font-weight:600">${targets}</div></div>
+                </div>
+                <div><div class="info">Вероятность</div><div style="display:flex;align-items:center;gap:8px"><div style="min-width:56px">${prob}%</div>${bar}</div></div>
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+                  <div><div class="info">Средн. доходность</div><div>${avg}</div></div>
+                  <div><div class="info">Реком. удержание</div><div>${hold} дн.</div></div>
+                  <div><div class="info">Источник</div><div>${src}</div></div>
+                </div>
+                ${spamNote}
+                <div class="info" style="background:rgba(255,255,255,0.03);white-space:pre-wrap">${raw}</div>
+                <div style="font-size:12px;color:#9ca3af">Обновлено: ${d}</div>
+              </div>`
+            }).join('');
+            el.innerHTML = html;
+          }
+          function totalGridPages(){
+            const n = gridItems.length;
+            return Math.max(1, Math.ceil(n/6));
+          }
+          function renderPager(){
+            const el = document.getElementById('gridPager');
+            const max = totalGridPages();
+            const chips = Array.from({length: max}, (_,i)=>{
+              const idx = i;
+              const active = (idx===gridPage);
+              const bg = active ? '#374151' : 'rgba(255,255,255,0.06)';
+              const br = active ? '2px solid #60a5fa' : '1px solid rgba(255,255,255,0.12)';
+              return `<button data-page="${idx}" type="button" style="padding:6px 10px;border-radius:8px;background:${bg};color:#fff;border:${br}">${idx+1}</button>`;
+            }).join('');
+            el.innerHTML = chips;
+            el.querySelectorAll('button').forEach(b=>{
+              b.addEventListener('click', ()=>{ gotoPage(Number(b.dataset.page||'0')); });
+            });
+            document.getElementById('gridGoPage').value = String(gridPage+1);
+          }
+          function gotoPage(p){
+            const max = totalGridPages();
+            const np = Math.min(Math.max(0, p), max-1);
+            const dir = (np > gridPage) ? 1 : (np < gridPage ? -1 : 0);
+            gridPage = np;
+            renderGrid6();
+            renderPager();
+            if (dir!==0) gridAnim(dir);
+          }
+          function renderGrid6(){
+            const wrap = document.getElementById('grid6');
+            const start = gridPage * 6; const slice = gridItems.slice(start, start+6);
+            if(gridItems.length===0){ wrap.innerHTML = '<div class="info">Нет доступных сигналов</div>'; renderPager(); return; }
+            const cells = Array.from({length:6}, (_,i)=> slice[i] || null);
+            const html = cells.map(r=>{
+              if(!r){
+                return `<div style="border:1px dashed rgba(255,255,255,0.15);border-radius:12px;padding:12px;background:rgba(255,255,255,0.02);display:flex;align-items:center;justify-content:center;min-height:140px;color:#9ca3af">Пусто</div>`;
+              }
+              const sym = r.symbol||''; const type = r.type||''; const src = r.source||''; const d = r.updated_at||r.date||'';
+              const prob = Math.round(r.probability||0);
+            const cardStyle = 'border:1px solid rgba(255,255,255,0.15);border-radius:14px;padding:16px;background:rgba(255,255,255,0.03);display:flex;flex-direction:column;gap:10px;min-height:180px';
+              const bar = `<div style="height:6px;border-radius:999px;background:rgba(255,255,255,0.08);overflow:hidden"><div style="width:${prob}%;height:100%;background:${probColor(prob)}"></div></div>`;
+              const entry = r.entry||''; const targets = r.targets||''; const stop = r.stop||'';
+              const raw = (r.raw_text||'').replace(/</g,'&lt;');
+              return `<div style="${cardStyle}">
+                <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:700;font-size:16px">${sym || 'UNKNOWN'}</div><div style="font-size:14px">${type}</div></div>
+                <div style="font-size:12px;color:#9ca3af">${src}</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                  <div><div class="info">Вход</div><div style="font-weight:600">${entry}</div></div>
+                  <div><div class="info">Стоп-лосс</div><div style="font-weight:600">${stop}</div></div>
+                  <div style="grid-column:1/-1"><div class="info">Тейк-профит</div><div style="font-weight:600">${targets}</div></div>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px"><div style="min-width:40px">${prob}%</div>${bar}</div>
+                <div class="info" style="background:rgba(255,255,255,0.03);white-space:pre-wrap">${raw}</div>
+                <div style="font-size:12px;color:#9ca3af">${d}</div>
+              </div>`
+            }).join('');
+            wrap.style.transform = 'translateX(0)';
+            wrap.innerHTML = html;
+            renderPager();
+          }
+          async function loadStats(){
+            const r = await fetch('/api/analytics/stats'); const j = await r.json();
+            const t = j.by_type||{}; const s = j.by_symbol||{};
+            const tb = Object.entries(t).map(([k,v])=>`${k}: ${v}`).join(' | ');
+            const sb = Object.entries(s).slice(0,10).map(([k,v])=>`${k}: ${v}`).join(' | ');
+            let spamText = '';
+            try{
+              const rs = await fetch('/api/spam/stats'); const js = await rs.json();
+              const reasons = Object.entries(js.by_reason||{}).map(([k,v])=>`${k}: ${v}`).join(' | ');
+              const senders = Object.entries(js.top_senders||{}).slice(0,5).map(([k,v])=>`${k}: ${v}`).join(' | ');
+              spamText = ` | Спам: ${js.total||0} | Причины: ${reasons} | Топ спамеры: ${senders}`;
+            }catch(e){}
+            document.getElementById('anStats').textContent = `Типы: ${tb}\nТоп инструментов: ${sb}${spamText}`;
+          }
+          async function loadPage(){
+            const f = readFilters();
+            const qs = new URLSearchParams({ ...f, page: String(anPage), page_size: String(anSize) });
+            const r = await fetch('/api/analytics/signals?' + qs.toString()); const j = await r.json();
+            let items = j.items||[];
+            if (f.min_prob>0) items = items.filter(x=>Math.round(x.probability||0)>=f.min_prob);
+            if (f.sort==='prob_desc') items.sort((a,b)=>Math.round((b.probability||0)) - Math.round((a.probability||0)));
+            else if (f.sort==='prob_asc') items.sort((a,b)=>Math.round((a.probability||0)) - Math.round((b.probability||0)));
+            else items.sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+            anTotal = j.total||0; gridItems = items; gridPage = Math.min(gridPage, Math.max(0, Math.ceil(gridItems.length/6)-1)); renderGrid6();
+            document.getElementById('anPageInfo').textContent = `Стр. ${anPage} из ${Math.max(1, Math.ceil(anTotal/anSize))}`;
+            const now = new Date(); document.getElementById('anLast').textContent = `Последнее обновление: ${now.toLocaleString()}`;
+          }
+          function gridAnim(dir){
+            const wrap = document.getElementById('grid6');
+            wrap.style.transform = dir>0 ? 'translateX(28px)' : 'translateX(-28px)';
+            setTimeout(()=>{ wrap.style.transform = 'translateX(0)'; }, 20);
+          }
+          document.getElementById('gridPrev').addEventListener('click', ()=>{
+            if(gridPage>0){ gotoPage(gridPage-1); }
+          });
+          document.getElementById('gridNext').addEventListener('click', ()=>{
+            const max = Math.max(0, Math.ceil(gridItems.length/6)-1);
+            if(gridPage<max){ gotoPage(gridPage+1); }
+          });
+          document.getElementById('gridGoBtn').addEventListener('click', ()=>{
+            const v = Number(document.getElementById('gridGoPage').value||'1');
+            gotoPage((isNaN(v)?1:v)-1);
+          });
+          document.getElementById('gridGoPage').addEventListener('keypress', (e)=>{
+            if(e.key==='Enter'){ const v = Number(e.target.value||'1'); gotoPage((isNaN(v)?1:v)-1); }
+          });
+          (function(){
+            const el = document.getElementById('grid6Wrap');
+            let sx = 0, dx = 0;
+            el.addEventListener('touchstart', (e)=>{ sx = e.touches[0].clientX; dx = 0; }, { passive: true });
+            el.addEventListener('touchmove', (e)=>{ dx = e.touches[0].clientX - sx; }, { passive: true });
+            el.addEventListener('touchend', ()=>{
+              if(Math.abs(dx) > 50){ if(dx < 0){ document.getElementById('gridNext').click(); } else { document.getElementById('gridPrev').click(); } }
+              sx = 0; dx = 0;
+            }, { passive: true });
+          })();
+          document.getElementById('anRefresh').addEventListener('click', ()=>{ anPage=1; loadPage(); loadStats(); });
+          document.getElementById('anPrev').addEventListener('click', ()=>{ if(anPage>1){ anPage--; loadPage(); }});
+          document.getElementById('anNext').addEventListener('click', ()=>{ const max = Math.max(1, Math.ceil(anTotal/anSize)); if(anPage<max){ anPage++; loadPage(); }});
+          document.getElementById('anExport').addEventListener('click', ()=>{
+            const f = readFilters(); const qs = new URLSearchParams(f);
+            const a = document.createElement('a'); a.href = '/api/analytics/export?' + qs.toString(); a.download='signals.csv'; a.click();
+          });
+          document.getElementById('anMinProb').addEventListener('input', ()=>{ anPage=1; loadPage(); });
+          document.getElementById('anSort').addEventListener('change', ()=>{ anPage=1; loadPage(); });
+        </script>
+      </div>
+    </form>
+
+    <footer>Запуск локально: python app.py</footer>
+
+    <div id="globalDebugPanel" style="margin-top:18px;">
+      <h3 style="margin:6px 0;color:var(--muted)">Панель отладки</h3>
+      <form method="post" action="/debug/clear" style="margin-bottom:8px">
+        <button type="submit" style="background:#555;padding:8px 10px;border-radius:8px">Очистить логи</button>
+      </form>
+      <div style="background:#07111a;padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.02);max-height:300px;overflow:auto">
+        <pre style="white-space:pre-wrap;color:#f8f8f8;font-size:13px;margin:0">{{ debug_logs or "Логи пусты" }}</pre>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const step = "{{ step }}";
+    const isAuthorized = {{ 'true' if authorized else 'false' }};
+    const tabs = document.querySelectorAll('.tab');
+    const panels = document.querySelectorAll('.tab-panel');
+
+    let analyticsTimer = null;
+    function setActiveTab(name){
+      tabs.forEach(t=>t.classList.toggle('active', t.dataset.tab===name));
+      panels.forEach(p=>{
+        p.style.display = (p.dataset.panel || '').split(' ').includes(name) ? 'block' : 'none';
+      });
+      const dbg = document.getElementById('globalDebugPanel');
+      if(dbg){ dbg.style.display = (name==='settings') ? 'none' : 'block'; }
+      if (name==='analytics'){
+        if (!analyticsTimer){ analyticsTimer = setInterval(()=>{ try{ loadPage(); }catch(e){} }, 12000); }
+      } else {
+        if (analyticsTimer){ clearInterval(analyticsTimer); analyticsTimer = null; }
+      }
+    }
+
+    function applyLocking(){
+      if(!isAuthorized){
+        // до авторизации: блокируем parser и settings, показываем подсказку
+        document.getElementById('lockedHint').style.display = 'block';
+        tabs.forEach(t=>{
+          if(t.dataset.tab !== 'register'){
+            t.classList.add('disabled');
+            t.setAttribute('title', 'Доступно после входа');
+            t.onclick = ()=>{};
+          } else {
+            t.classList.remove('disabled');
+            t.removeAttribute('title');
+            t.onclick = null;
+          }
+        });
+      } else {
+        // после авторизации: разблокируем parser/settings и деактивируем саму вкладку регистрации
+        document.getElementById('lockedHint').style.display = 'none';
+        tabs.forEach(t=>{
+          if(t.dataset.tab === 'register'){
+            t.classList.add('disabled');
+            t.setAttribute('title', 'Регистрация завершена');
+            t.onclick = ()=>{};
+          } else {
+            t.classList.remove('disabled');
+            t.removeAttribute('title');
+            t.onclick = null;
+          }
+        });
+      }
+    }
+
+    tabs.forEach(t=>{
+      t.addEventListener('click', ()=>{
+        // игнорируем клики по деактивированным вкладкам
+        if(t.classList.contains('disabled')) return;
+        setActiveTab(t.dataset.tab);
+      });
+    });
+
+    const initialTab = isAuthorized ? (step === 'parser' ? 'parser' : 'settings') : 'register';
+    applyLocking();
+    setActiveTab(initialTab);
+    if (initialTab==='analytics'){ try{ loadPage(); loadStats(); }catch(e){} }
+  </script>
+</body>
+</html>
